@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}{{ 'Edit' if person else 'Add' }} record{% endblock %}
+{% block content %}
+<h1>{{ 'Edit record' if person else 'Add new record' }}</h1><p class="muted">Fields marked * are required. Aadhaar is encrypted before it is saved.</p>
+<div class="panel">
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="grid">
+<div><label>Full name *</label><input name="name" required value="{{ person.name if person else '' }}"></div>
+<div><label>Phone number *</label><input name="phone" required inputmode="tel" value="{{ person.phone if person else '' }}"></div>
+<div><label>Aadhaar number (optional)</label><input name="aadhaar" inputmode="numeric" maxlength="12" placeholder="{{ 'Leave blank to keep existing number' if person else '12 digits' }}"><div class="filehint">Stored encrypted; only last 4 digits appear in the records table. Avoid collecting it unless necessary.</div></div>
+<div><label>Date of birth</label><input type="date" name="date_of_birth" value="{{ person.date_of_birth.isoformat() if person and person.date_of_birth else '' }}"></div>
+<div class="full"><label>Address</label><textarea name="address" rows="2">{{ person.address if person else '' }}</textarea></div>
+<div class="full"><label>Upload documents</label><input type="file" name="documents" multiple accept=".pdf,.png,.jpg,.jpeg"><div class="filehint">PDF, JPG or PNG • Maximum 20 MB per request. Uploads are private and require sign-in to download.</div></div>
+<div class="full"><label>Notes</label><textarea name="notes" rows="3">{{ person.notes if person else '' }}</textarea></div>
+</div>
+<div class="actions" style="margin-top:20px"><button class="btn">Save record</button><a class="btn secondary" href="{{ url_for('index') }}">Cancel</a></div>
+</form></div>
+{% endblock %}

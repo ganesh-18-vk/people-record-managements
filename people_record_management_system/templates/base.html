@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}People Records{% endblock %}</title>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#172033;background:#f4f6fa}
+*{box-sizing:border-box}body{margin:0}.top{background:#172b4d;color:white;padding:16px 4%;display:flex;justify-content:space-between;align-items:center}
+.top a{color:white;text-decoration:none}.wrap{max-width:1180px;margin:28px auto;padding:0 18px}
+h1{font-size:26px;margin:0 0 8px}h2{font-size:18px}.muted{color:#667085}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.card,.panel{background:white;border:1px solid #e5e9f0;border-radius:12px;padding:18px;box-shadow:0 2px 8px #172b4d08}
+.metric{font-size:28px;font-weight:700;margin-top:6px}.btn{display:inline-block;background:#2457d6;color:white;border:0;border-radius:8px;padding:10px 15px;text-decoration:none;font-weight:600;cursor:pointer}
+.btn.secondary{background:#e9eefb;color:#24458c}.btn.danger{background:#b42318}.btn.small{padding:7px 10px;font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}.search{flex:1;min-width:220px}
+input,textarea{width:100%;padding:11px;border:1px solid #cfd6e2;border-radius:8px;font:inherit;background:white}
+label{font-weight:600;font-size:14px;display:block;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #edf0f4;font-size:14px}th{background:#f8f9fc;color:#526078}
+tr:hover td{background:#fbfcff}.tablewrap{overflow-x:auto;border:1px solid #e5e9f0;border-radius:12px}
+a{color:#2457d6}.flash{padding:12px 14px;border-radius:8px;margin:10px 0;background:#eaf2ff}.flash.error{background:#fff0ef;color:#9c241c}.flash.success{background:#eaf8ef;color:#176b37}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.filehint{font-size:12px;color:#667085;margin-top:5px}.footer{padding:24px 0;color:#7b8494;font-size:12px}
+@media(max-width:700px){.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.full{grid-column:auto}.top{padding:14px}.wrap{margin:18px auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="{{ url_for('index') }}"><strong>▦ People Record Management</strong></a>
+  {% if current_user.is_authenticated %}
+  <div style="display:flex;gap:14px;align-items:center"><span>{{ current_user.username }}</span>
+  <form method="post" action="{{ url_for('logout') }}" style="margin:0"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn secondary small">Sign out</button></form></div>
+  {% endif %}
+</header>
+<main class="wrap">
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+<div class="footer">Internal office records • Restrict access to authorised staff • Back up the database and uploads regularly</div>
+</main>
+</body></html>

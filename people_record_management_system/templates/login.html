@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}
+{% block content %}
+<div style="max-width:430px;margin:65px auto" class="panel">
+<h1>Welcome back</h1><p class="muted">Sign in to access the shared people database.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Username</label><input name="username" required autocomplete="username">
+<label>Password</label><input type="password" name="password" required autocomplete="current-password">
+<div style="margin-top:20px"><button class="btn" style="width:100%">Sign in</button></div></form>
+</div>{% endblock %}
